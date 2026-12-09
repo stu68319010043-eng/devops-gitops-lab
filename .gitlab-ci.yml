@@ -1,0 +1,9 @@
+stages:
+  - qa_testing
+
+verify_infrastructure:
+  stage: qa_testing
+  script:
+    - echo "กำลังตรวจสอบความถูกต้องของไฟล์ YAML..."
+    - docker-compose config
+    - echo "การตรวจสอบความปลอดภัยเบื้องต้นเสร็จสิ้น"

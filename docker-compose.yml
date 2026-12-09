@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+      MYSQL_DATABASE: ${DB_NAME}
+
+  adminer:
+    image: adminer
+    ports:
+      - "8080:8080"
+    environment:
+      DESIGN: "pepa"
+      ADMINER_DEFAULT_SERVER: db
+      DB_NAME: ${DB_NAME}
